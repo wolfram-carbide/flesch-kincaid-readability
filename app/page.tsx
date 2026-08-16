@@ -105,7 +105,7 @@ export default function Home() {
           </p>
           <div className="hero-actions">
             <a className="button primary" href="#tests">See the evidence</a>
-            <a className="button secondary" href={repoUrl} rel="noreferrer" target="_blank">Get the skill ↗</a>
+            <a className="button secondary" href="/flesch-kincaid-readability-skill.zip" download>Download the skill ↓</a>
           </div>
         </div>
         <div className="hero-score" aria-label="Default Flesch Reading Ease target is 70 or higher">
@@ -224,7 +224,10 @@ export default function Home() {
 
       <footer className="footer">
         <div><p className="eyebrow">Open skill · tests included</p><h2>Make the next decision easier to read.</h2></div>
-        <a className="button primary" href={repoUrl} rel="noreferrer" target="_blank">Open GitHub repository ↗</a>
+        <div className="hero-actions">
+          <a className="button primary" href="/flesch-kincaid-readability-skill.zip" download>Download the skill ↓</a>
+          <a className="button primary" href={repoUrl} rel="noreferrer" target="_blank">Open GitHub ↗</a>
+        </div>
       </footer>
     </main>
   );
