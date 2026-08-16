@@ -113,10 +113,10 @@ export default function Home() {
 
       <section className="hero" id="top">
         <div className="hero-copy">
-          <p className="eyebrow">A Codex skill tested across 13 writing tasks</p>
-          <h1>Turn dense AI writing into plain English.</h1>
+          <p className="eyebrow">A tested Codex skill for clearer AI writing</p>
+          <h1>The skill turns dense AI writing into plain English.</h1>
           <p className="lede">
-            The skill rewrites reports, product briefs, policies, technical docs, and patient information. It aims for a Flesch Reading Ease score of 70 or higher. Facts come first.
+            Give it any draft. It finds the main point, rewrites the prose, and checks the result. If you do not choose a score, it uses 70. Critical facts stay intact.
           </p>
           <div className="hero-actions">
             <a className="button primary" href="#results">Inspect the tests</a>
@@ -130,10 +130,17 @@ export default function Home() {
         </aside>
       </section>
 
-      <section className="promise" aria-label="What the skill protects">
-        <div><span>01</span><h2>Lead with the decision.</h2><p>Put the answer, action, owner, and timing where readers can find them.</p></div>
-        <div><span>02</span><h2>Use plain words.</h2><p>Shorten sentences, name the actor, and explain terms the reader needs.</p></div>
-        <div><span>03</span><h2>Keep every critical fact.</h2><p>Protect numbers, duties, risks, exceptions, code, and clinical warnings.</p></div>
+      <section className="outcome" aria-labelledby="outcome-title">
+        <div className="outcome-intro">
+          <p className="eyebrow">What the skill does for you</p>
+          <h2 id="outcome-title">It handles the editing.</h2>
+          <p>You provide the draft. The skill makes it easier to read and returns the revised text with a short scorecard.</p>
+        </div>
+        <div className="promise" aria-label="How the skill improves a draft">
+          <div><span>01</span><h3>It finds the decision.</h3><p>The answer, next action, owner, and timing move to the front.</p></div>
+          <div><span>02</span><h3>It rewrites the prose.</h3><p>Long sentences become clear ones. Necessary terms stay; needless jargon goes.</p></div>
+          <div><span>03</span><h3>It checks the facts.</h3><p>Numbers, duties, risks, exceptions, code, and clinical warnings stay unchanged.</p></div>
+        </div>
       </section>
 
       <section className="evidence" id="results">
@@ -173,9 +180,9 @@ export default function Home() {
 
       <section className="target-section" aria-labelledby="target-title">
         <div className="target-copy">
-          <p className="eyebrow">Choose a target</p>
-          <h2 id="target-title">70 is the default. You can change it.</h2>
-          <p>Use a lower score for specialist writing. Use a higher score for public instructions. The skill stops when simpler wording would damage the meaning.</p>
+          <p className="eyebrow">Plain English by default</p>
+          <h2 id="target-title">It uses 70 unless you ask for another score.</h2>
+          <p>Most people can ignore this setting. Choose a lower score for specialist writing or a higher one for public instructions. The skill stops before simpler wording would damage the meaning.</p>
         </div>
         <div className="preset-panel">
           <div className="preset-buttons" role="group" aria-label="Choose a reading ease target">
@@ -202,23 +209,23 @@ export default function Home() {
       <section className="method" id="method">
         <header className="section-head">
           <div>
-            <p className="eyebrow">How the skill works</p>
-            <h2>Four checks before it returns a rewrite.</h2>
+            <p className="eyebrow">What happens behind the scenes</p>
+            <h2>The skill runs four checks before it returns your text.</h2>
           </div>
-          <p>The score measures sentence length and syllables. The skill adds the checks the formula cannot make.</p>
+          <p>You get the rewrite and a compact scorecard. The analysis stays out of your way.</p>
         </header>
         <ol className="method-list">
-          <li><span>01</span><div><h3>Find the reader’s task</h3><p>Who will read this? What must they decide or do?</p></div></li>
-          <li><span>02</span><div><h3>Lock the facts</h3><p>Record every number, deadline, duty, warning, exception, and fixed term.</p></div></li>
-          <li><span>03</span><div><h3>Rewrite and score</h3><p>Put the point first. Shorten hard sentences. Score the new draft with the bundled script.</p></div></li>
-          <li><span>04</span><div><h3>Compare the meaning</h3><p>Check the protected facts again. Report the score honestly, including any miss.</p></div></li>
+          <li><span>01</span><div><h3>It understands the reader</h3><p>The skill identifies who will read the draft and what they need to decide or do.</p></div></li>
+          <li><span>02</span><div><h3>It locks the facts</h3><p>It records every number, deadline, duty, warning, exception, and fixed term.</p></div></li>
+          <li><span>03</span><div><h3>It rewrites and scores</h3><p>It puts the point first, shortens hard sentences, and measures the new draft.</p></div></li>
+          <li><span>04</span><div><h3>It checks the meaning</h3><p>It compares the protected facts and reports the final score, including any miss.</p></div></li>
         </ol>
       </section>
 
       <section className="boundaries">
         <div>
-          <p className="eyebrow">Use the score correctly</p>
-          <h2>The formula sees words. People check meaning.</h2>
+          <p className="eyebrow">What the score tells you</p>
+          <h2>The score measures form. Expert review covers risk.</h2>
         </div>
         <div className="boundary-columns">
           <div><h3>The score can measure</h3><p>Sentence length, syllables per word, and an estimated US school grade.</p></div>
@@ -236,7 +243,7 @@ export default function Home() {
       </section>
 
       <footer className="footer">
-        <div><p className="eyebrow">Skill, scorer, and tests included</p><h2>Make the next draft easier to read.</h2></div>
+        <div><p className="eyebrow">Skill, scorer, and tests included</p><h2>Install it once. Give it any draft.</h2></div>
         <div className="footer-actions">
           <a className="button primary" href={downloadUrl} download>Download the skill</a>
           <a className="text-link" href={repoUrl} rel="noreferrer" target="_blank">View source on GitHub ↗</a>

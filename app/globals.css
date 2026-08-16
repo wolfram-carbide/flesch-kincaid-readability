@@ -40,11 +40,15 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-
 .hero-score strong { font-size: clamp(7rem, 16vw, 16rem); line-height: .8; letter-spacing: -.11em; transform: translateX(-.06em); }
 .hero-score p { max-width: 210px; margin: 1.4rem 0 0; line-height: 1.45; }
 
-.promise { border-bottom: 1px solid var(--ink); display: grid; grid-template-columns: repeat(3, 1fr); }
+.outcome { border-bottom: 1px solid var(--ink); }
+.outcome-intro { padding: 6vw 4vw 4vw; display: grid; grid-template-columns: 1.1fr .9fr; gap: 8vw; align-items: end; }
+.outcome-intro h2 { margin: 0; font-size: clamp(2.8rem, 5.6vw, 6.3rem); line-height: .92; letter-spacing: -.06em; }
+.outcome-intro > p:last-child { margin: 0; max-width: 620px; font-size: 1.03rem; line-height: 1.6; }
+.promise { border-top: 1px solid var(--ink); display: grid; grid-template-columns: repeat(3, 1fr); }
 .promise > div { min-height: 300px; padding: 3.25rem 4vw; border-right: 1px solid var(--ink); }
 .promise > div:last-child { border-right: 0; }
 .promise span { color: var(--red); font: 700 .78rem var(--font-mono), monospace; }
-.promise h2 { margin: 3.7rem 0 .75rem; font-size: clamp(1.65rem, 2.5vw, 2.8rem); line-height: 1; letter-spacing: -.05em; }
+.promise h3 { margin: 3.7rem 0 .75rem; font-size: clamp(1.65rem, 2.5vw, 2.8rem); line-height: 1; letter-spacing: -.05em; }
 .promise p { max-width: 420px; margin: 0; color: var(--muted); line-height: 1.55; }
 
 .evidence, .method { padding: 7vw 4vw; border-bottom: 1px solid var(--ink); }
@@ -129,10 +133,11 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-
   .site-header nav a:not(:last-child) { display: none; }
   .hero, .target-section, .boundaries { grid-template-columns: 1fr; }
   .hero-score { min-height: 340px; }
+  .outcome-intro { grid-template-columns: 1fr; }
   .promise { grid-template-columns: 1fr; }
   .promise > div { min-height: auto; border-right: 0; border-bottom: 1px solid var(--ink); }
   .promise > div:last-child { border-bottom: 0; }
-  .promise h2 { margin-top: 1.8rem; }
+  .promise h3 { margin-top: 1.8rem; }
   .section-head { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .stats div:nth-child(2) { border-right: 0; }
