@@ -14,13 +14,13 @@ export async function generateMetadata(): Promise<Metadata> {
   const socialImage = new URL("/og.png", base).toString();
   return {
     metadataBase: base,
-    title: "Readability Lab — tested Flesch–Kincaid rewrite skill",
-    description: "Explore 13 before-and-after tests of a Codex skill that rewrites dense AI prose for a Flesch Reading Ease floor of 70.",
+    title: "Readability Lab | Turn dense AI writing into plain English",
+    description: "Inspect 13 before-and-after tests of a Codex skill that rewrites dense AI prose for a Flesch Reading Ease score of 70 or higher.",
     icons: { icon: "/icon.png", shortcut: "/icon.png" },
     openGraph: {
       title: "Readability Lab",
       description: "13 tests. One default: Flesch Reading Ease 70 or higher.",
-      images: [{ url: socialImage, width: 1200, height: 630, alt: "Readability Lab — 13 tests, default 70" }],
+      images: [{ url: socialImage, width: 1200, height: 630, alt: "Readability Lab: 13 tests, default 70" }],
     },
     twitter: { card: "summary_large_image", title: "Readability Lab", description: "13 tests. One default: Flesch Reading Ease 70 or higher.", images: [socialImage] },
   };

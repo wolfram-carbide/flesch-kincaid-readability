@@ -6,6 +6,7 @@ import results from "./backtest-results.json";
 type Case = (typeof results.cases)[number];
 
 const repoUrl = "https://github.com/wolfram-carbide/flesch-kincaid-readability";
+const downloadUrl = "/flesch-kincaid-readability-skill.zip";
 
 const labels: Record<string, string> = {
   "pm-decision-brief": "Product",
@@ -23,10 +24,17 @@ const labels: Record<string, string> = {
   "long-form-product-memo": "Long form",
 };
 
-function Score({ value, label }: { value: number; label: string }) {
+const presets = [
+  { value: 60, label: "Specialist" },
+  { value: 70, label: "Default" },
+  { value: 80, label: "Public" },
+  { value: 90, label: "Very easy" },
+];
+
+function Score({ value }: { value: number }) {
   return (
-    <div className="score" aria-label={`${label}: ${value}`}>
-      <span>{label}</span>
+    <div className="score" aria-label={`Flesch Reading Ease score: ${value}`}>
+      <span>Reading ease</span>
       <strong>{value.toFixed(1)}</strong>
     </div>
   );
@@ -34,43 +42,50 @@ function Score({ value, label }: { value: number; label: string }) {
 
 function CaseStudy({ item }: { item: Case }) {
   const gain = item.afterScore - item.beforeScore;
+  const metTarget = item.meetsTarget;
+
   return (
     <article className="case-study" aria-labelledby={`case-${item.id}`}>
       <header className="case-head">
         <div>
-          <p className="eyebrow">Test {String(results.cases.indexOf(item) + 1).padStart(2, "0")} · {labels[item.id]}</p>
+          <p className="eyebrow">Test {String(results.cases.indexOf(item) + 1).padStart(2, "0")} / {labels[item.id]}</p>
           <h3 id={`case-${item.id}`}>{item.audience}</h3>
-          <p className="prompt">“{item.prompt}”</p>
+          <p className="prompt">Prompt: {item.prompt}</p>
         </div>
-        <div className="delta">+{gain.toFixed(1)} FRE</div>
+        <div className="delta">Ease improved by {gain.toFixed(1)} points</div>
       </header>
 
       <div className="comparison">
-        <section className="copy copy-before" aria-label="Before using the skill">
+        <section className="copy copy-before" aria-label="Source draft">
           <div className="copy-label">
-            <span>Before</span>
-            <Score value={item.beforeScore} label="FRE" />
+            <span>Source draft</span>
+            <Score value={item.beforeScore} />
           </div>
           <p>{item.before}</p>
-          <footer>FK grade {item.beforeGrade.toFixed(1)}</footer>
+          <footer>Estimated US grade: {item.beforeGrade.toFixed(1)}</footer>
         </section>
-        <section className="copy copy-after" aria-label="After using the skill">
+        <section className="copy copy-after" aria-label="Rewritten draft">
           <div className="copy-label">
-            <span>After skill</span>
-            <Score value={item.afterScore} label="FRE" />
+            <span>Rewritten</span>
+            <Score value={item.afterScore} />
           </div>
           <p>{item.after}</p>
           <footer>
-            FK grade {item.afterGrade.toFixed(1)} · target {item.target}+
-            {item.directional ? " · directional sample" : ""}
+            Estimated US grade: {item.afterGrade.toFixed(1)}
+            {item.directional ? " / Short sample, so the score can move sharply" : ""}
           </footer>
         </section>
       </div>
 
       <div className="integrity">
-        <span>Meaning kept</span>
-        <p>{item.protected.join(" · ")}</p>
-        {"constraint" in item && item.constraint ? <p className="constraint">Stopped early: {item.constraint}</p> : null}
+        <div className={`result-status ${metTarget ? "passed" : "protected"}`}>
+          {metTarget ? `Met the ${item.target}+ target` : `Stopped below ${item.target} to protect meaning`}
+        </div>
+        <div>
+          <span>Checked after rewriting</span>
+          <p>{item.protected.join(" · ")}</p>
+          {"constraint" in item && item.constraint ? <p className="constraint">Why it stopped: {item.constraint}</p> : null}
+        </div>
       </div>
     </article>
   );
@@ -88,65 +103,67 @@ export default function Home() {
   return (
     <main>
       <header className="site-header">
-        <a className="wordmark" href="#top">Readability Lab <sup>01</sup></a>
+        <a className="wordmark" href="#top">Readability Lab</a>
         <nav aria-label="Main navigation">
-          <a href="#tests">Tests</a>
-          <a href="#method">Method</a>
-          <a href={repoUrl} rel="noreferrer" target="_blank">GitHub ↗</a>
+          <a href="#results">Test results</a>
+          <a href="#method">How it works</a>
+          <a href={downloadUrl} download>Download</a>
         </nav>
       </header>
 
       <section className="hero" id="top">
         <div className="hero-copy">
-          <p className="eyebrow">A tested Codex skill for decision-ready prose</p>
-          <h1>AI writes.<br /><em>People</em> must read.</h1>
+          <p className="eyebrow">A Codex skill tested across 13 writing tasks</p>
+          <h1>Turn dense AI writing into plain English.</h1>
           <p className="lede">
-            A Flesch–Kincaid rewrite skill that makes dense output easier to scan, trust, and act on—without trading away facts to win a score.
+            The skill rewrites reports, product briefs, policies, technical docs, and patient information. It aims for a Flesch Reading Ease score of 70 or higher. Facts come first.
           </p>
           <div className="hero-actions">
-            <a className="button primary" href="#tests">See the evidence</a>
-            <a className="button secondary" href="/flesch-kincaid-readability-skill.zip" download>Download the skill ↓</a>
+            <a className="button primary" href="#results">Inspect the tests</a>
+            <a className="button secondary" href={downloadUrl} download>Download the skill</a>
           </div>
         </div>
-        <div className="hero-score" aria-label="Default Flesch Reading Ease target is 70 or higher">
-          <span>Default minimum</span>
-          <strong>70</strong>
-          <p>Flesch Reading Ease</p>
-        </div>
+        <aside className="hero-score" aria-label="Default Flesch Reading Ease target is 70 or higher">
+          <span>Default reading ease</span>
+          <strong>70+</strong>
+          <p>Higher scores are easier to read</p>
+        </aside>
       </section>
 
-      <section className="manifesto" aria-label="Core principle">
-        <p>The number is a floor.</p>
-        <h2>Meaning is the gate.</h2>
-        <p className="manifesto-note">A simpler sentence is useless if it changes who must act, what might happen, or when help is urgent.</p>
+      <section className="promise" aria-label="What the skill protects">
+        <div><span>01</span><h2>Lead with the decision.</h2><p>Put the answer, action, owner, and timing where readers can find them.</p></div>
+        <div><span>02</span><h2>Use plain words.</h2><p>Shorten sentences, name the actor, and explain terms the reader needs.</p></div>
+        <div><span>03</span><h2>Keep every critical fact.</h2><p>Protect numbers, duties, risks, exceptions, code, and clinical warnings.</p></div>
       </section>
 
-      <section className="evidence" id="tests">
+      <section className="evidence" id="results">
         <header className="section-head">
           <div>
-            <p className="eyebrow">Backtest / 2026</p>
-            <h2>Thirteen ways dense prose fails.</h2>
+            <p className="eyebrow">Before and after</p>
+            <h2>See what changed.</h2>
           </div>
-          <p>Each run started with synthetic LLM-style text, used a real task prompt, scored both drafts with the same deterministic script, and checked protected facts after the rewrite.</p>
+          <p>We gave the skill 13 deliberately dense drafts. Each test used the same scorer before and after. We also checked 51 facts that the rewrite was not allowed to change.</p>
         </header>
 
         <div className="stats" aria-label="Backtest summary">
-          <div><strong>{results.caseCount}</strong><span>scenario families</span></div>
-          <div><strong>{results.passedProtectionChecks}</strong><span>protected facts checked</span></div>
-          <div><strong>{results.caseCount - misses}</strong><span>met score floor</span></div>
-          <div><strong>{misses}</strong><span>honest constraint stops</span></div>
+          <div><strong>{results.caseCount}</strong><span>test prompts</span></div>
+          <div><strong>{results.passedProtectionChecks}</strong><span>facts preserved</span></div>
+          <div><strong>{results.caseCount - misses}</strong><span>hit the requested score</span></div>
+          <div><strong>{misses}</strong><span>stopped to protect meaning</span></div>
         </div>
 
+        <p className="picker-help">Choose a type of writing. The number under each label is its score after rewriting.</p>
         <div className="case-picker" role="group" aria-label="Choose a backtest case">
           {results.cases.map((entry) => (
             <button
+              aria-pressed={entry.id === active}
               className={entry.id === active ? "active" : ""}
               key={entry.id}
               onClick={() => setActive(entry.id)}
               type="button"
             >
               {labels[entry.id]}
-              <span>{entry.afterScore.toFixed(0)}</span>
+              <span>{entry.afterScore.toFixed(0)} ease</span>
             </button>
           ))}
         </div>
@@ -154,79 +171,75 @@ export default function Home() {
         <CaseStudy item={item} />
       </section>
 
-      <section className="target-lab" aria-labelledby="target-title">
-        <div>
-          <p className="eyebrow">Adjustable preset</p>
-          <h2 id="target-title">Set the floor for the reader.</h2>
-          <p>The skill uses 70 when no score is given. A user can change it in the prompt. Higher is easier; specialist language may set a safe limit.</p>
+      <section className="target-section" aria-labelledby="target-title">
+        <div className="target-copy">
+          <p className="eyebrow">Choose a target</p>
+          <h2 id="target-title">70 is the default. You can change it.</h2>
+          <p>Use a lower score for specialist writing. Use a higher score for public instructions. The skill stops when simpler wording would damage the meaning.</p>
         </div>
-        <div className="slider-panel">
-          <output htmlFor="target">{target}</output>
-          <input
-            aria-label="Flesch Reading Ease target"
-            id="target"
-            max="90"
-            min="45"
-            onChange={(event) => setTarget(Number(event.target.value))}
-            step="5"
-            type="range"
-            value={target}
-          />
-          <div className="scale"><span>45 specialist</span><span>70 default</span><span>90 very easy</span></div>
-          <code>Use $flesch-kincaid-readability. Aim for FRE {target} or higher.</code>
+        <div className="preset-panel">
+          <div className="preset-buttons" role="group" aria-label="Choose a reading ease target">
+            {presets.map((preset) => (
+              <button
+                aria-pressed={target === preset.value}
+                className={target === preset.value ? "active" : ""}
+                key={preset.value}
+                onClick={() => setTarget(preset.value)}
+                type="button"
+              >
+                <strong>{preset.value}+</strong>
+                <span>{preset.label}</span>
+              </button>
+            ))}
+          </div>
+          <div className="prompt-box">
+            <span>Copy this prompt</span>
+            <code>Use $flesch-kincaid-readability. Aim for a Flesch Reading Ease score of {target} or higher.</code>
+          </div>
         </div>
       </section>
 
       <section className="method" id="method">
         <header className="section-head">
           <div>
-            <p className="eyebrow">What went into the skill</p>
-            <h2>Measure. Rewrite. Verify.</h2>
+            <p className="eyebrow">How the skill works</p>
+            <h2>Four checks before it returns a rewrite.</h2>
           </div>
-          <p>The formula catches long words and sentences. The workflow handles the harder job: reader context, information order, and semantic safety.</p>
+          <p>The score measures sentence length and syllables. The skill adds the checks the formula cannot make.</p>
         </header>
         <ol className="method-list">
-          <li><span>01</span><div><h3>Frame the decision</h3><p>Identify the reader, channel, action, owner, and deadline.</p></div></li>
-          <li><span>02</span><div><h3>Lock the facts</h3><p>Protect names, numbers, units, duties, exceptions, uncertainty, code, and clinical warnings.</p></div></li>
-          <li><span>03</span><div><h3>Score the source</h3><p>Use one bundled English scorer for both versions. Mark samples under 100 words as directional.</p></div></li>
-          <li><span>04</span><div><h3>Rewrite for action</h3><p>Lead with the point. Use concrete subjects, active verbs, ordinary words, and visible structure.</p></div></li>
-          <li><span>05</span><div><h3>Stop honestly</h3><p>Meet the floor when safe. State the constraint when a required term keeps the score lower.</p></div></li>
-          <li><span>06</span><div><h3>Run the gates</h3><p>Check meaning, action, score, scan, voice, safety, and accessibility before delivery.</p></div></li>
+          <li><span>01</span><div><h3>Find the reader’s task</h3><p>Who will read this? What must they decide or do?</p></div></li>
+          <li><span>02</span><div><h3>Lock the facts</h3><p>Record every number, deadline, duty, warning, exception, and fixed term.</p></div></li>
+          <li><span>03</span><div><h3>Rewrite and score</h3><p>Put the point first. Shorten hard sentences. Score the new draft with the bundled script.</p></div></li>
+          <li><span>04</span><div><h3>Compare the meaning</h3><p>Check the protected facts again. Report the score honestly, including any miss.</p></div></li>
         </ol>
       </section>
 
-      <section className="influences">
-        <p className="eyebrow">Editorial references, distilled—not imitated</p>
-        <div className="influence-grid">
-          <a href="https://paulgraham.com/writing44.html" rel="noreferrer" target="_blank"><span>Paul Graham</span><strong>Cut waste. Use ordinary words. Read it aloud.</strong><small>Writing, Briefly ↗</small></a>
-          <a href="https://service-manual.nhs.uk/content/how-we-write" rel="noreferrer" target="_blank"><span>NHS</span><strong>Be accurate, neutral, direct, and clinically safe.</strong><small>How we write ↗</small></a>
-          <a href="https://education.economist.com/blog/what-to-read/writing-with-style" rel="noreferrer" target="_blank"><span>The Economist</span><strong>Make every word earn the reader’s time.</strong><small>Writing with style ↗</small></a>
-          <a href="https://github.com/pbakaus/impeccable" rel="noreferrer" target="_blank"><span>Impeccable</span><strong>Use hierarchy, clarity, and anti-patterns as a system.</strong><small>Design system ↗</small></a>
+      <section className="boundaries">
+        <div>
+          <p className="eyebrow">Use the score correctly</p>
+          <h2>The formula sees words. People check meaning.</h2>
+        </div>
+        <div className="boundary-columns">
+          <div><h3>The score can measure</h3><p>Sentence length, syllables per word, and an estimated US school grade.</p></div>
+          <div><h3>The score cannot measure</h3><p>Truth, logic, tone, layout, prior knowledge, legal effect, or clinical safety.</p></div>
+          <div className="review-note"><h3>Qualified review still matters</h3><p>A lawyer or clinician should review any legal or clinical rewrite before publication.</p></div>
         </div>
       </section>
 
-      <section className="limits">
-        <div>
-          <p className="eyebrow">Read this before the score</p>
-          <h2>Readability is not comprehension.</h2>
-        </div>
-        <ul>
-          <li>FRE measures sentence length and syllables. It cannot judge logic, truth, tone, layout, or reader knowledge.</li>
-          <li>Legal and clinical rewrites still need qualified review. The skill does not provide legal or medical advice.</li>
-          <li>Scores vary across tools. The backtest uses one scorer throughout so the comparison stays consistent.</li>
-          <li>English-only scoring. Mixed-language, code-heavy, and very short samples are labelled partial or directional.</li>
-        </ul>
-        <div className="source-links">
-          <a href="https://www.ihs.gov/healthcommunications/plain-language/measuring-readability/" rel="noreferrer" target="_blank">Readability measurement ↗</a>
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5044755/" rel="noreferrer" target="_blank">Why metrics are not enough ↗</a>
-        </div>
+      <section className="sources" aria-label="Sources and design references">
+        <span>Built from</span>
+        <a href="https://paulgraham.com/writing44.html" rel="noreferrer" target="_blank">Paul Graham: Writing, Briefly</a>
+        <a href="https://service-manual.nhs.uk/content/how-we-write" rel="noreferrer" target="_blank">NHS: How we write</a>
+        <a href="https://education.economist.com/blog/what-to-read/writing-with-style" rel="noreferrer" target="_blank">The Economist: Writing with style</a>
+        <a href="https://github.com/pbakaus/impeccable" rel="noreferrer" target="_blank">Impeccable</a>
       </section>
 
       <footer className="footer">
-        <div><p className="eyebrow">Open skill · tests included</p><h2>Make the next decision easier to read.</h2></div>
-        <div className="hero-actions">
-          <a className="button primary" href="/flesch-kincaid-readability-skill.zip" download>Download the skill ↓</a>
-          <a className="button primary" href={repoUrl} rel="noreferrer" target="_blank">Open GitHub ↗</a>
+        <div><p className="eyebrow">Skill, scorer, and tests included</p><h2>Make the next draft easier to read.</h2></div>
+        <div className="footer-actions">
+          <a className="button primary" href={downloadUrl} download>Download the skill</a>
+          <a className="text-link" href={repoUrl} rel="noreferrer" target="_blank">View source on GitHub ↗</a>
         </div>
       </footer>
     </main>

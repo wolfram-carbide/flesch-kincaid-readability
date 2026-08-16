@@ -18,9 +18,9 @@ test("server-renders the readability evidence artifact", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   const html = await response.text();
   assert.match(html, /Readability Lab/i);
-  assert.match(html, /AI writes/);
-  assert.match(html, /Thirteen ways dense prose fails/);
-  assert.match(html, /Measure\. Rewrite\. Verify\./);
+  assert.match(html, /Turn dense AI writing into plain English/);
+  assert.match(html, /See what changed/);
+  assert.match(html, /Four checks before it returns a rewrite/);
   assert.match(html, /Flesch Reading Ease/);
   assert.match(html, /github\.com\/wolfram-carbide\/flesch-kincaid-readability/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Starter Project/i);
