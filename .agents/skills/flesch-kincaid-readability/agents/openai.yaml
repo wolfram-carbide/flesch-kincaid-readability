@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flesch–Kincaid Readability"
+  short_description: "Rewrite AI text for clear, decision-ready reading"
+  default_prompt: "Use $flesch-kincaid-readability to rewrite this text for a Flesch Reading Ease score of 70 or higher."

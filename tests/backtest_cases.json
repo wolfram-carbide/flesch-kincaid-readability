@@ -1,0 +1,123 @@
+[
+  {
+    "id": "pm-decision-brief",
+    "audience": "Product manager and leadership",
+    "prompt": "Rewrite this product brief so leaders can decide whether to fund the work. Use the default score.",
+    "target": 70,
+    "before": "In light of the multifactorial onboarding friction presently observable across the activation funnel, the product organisation recommends the operationalisation of a progressive-profile-completion initiative, contingent upon engineering capacity availability, in order to facilitate an improvement in conversion outcomes during the forthcoming planning horizon.",
+    "after": "New users stop when we ask for too much information at sign-up. We should test a shorter form next quarter. The test needs two weeks of engineering work. Leaders must decide by 18 September whether to fund it.",
+    "protected": ["two weeks", "18 September", "next quarter"]
+  },
+  {
+    "id": "design-research",
+    "audience": "Designer and product team",
+    "prompt": "Turn this research synthesis into a clear design decision.",
+    "target": 70,
+    "before": "The preponderance of participants manifested navigational uncertainty consequent to the nonstandard placement of the primary action, thereby suggesting that a reconfiguration of the extant information architecture may ameliorate discoverability deficiencies without necessitating wholesale visual-system modification.",
+    "after": "Seven of ten people could not find the main action. Move it next to the page title, where they looked first. Test that change before we alter the wider visual system.",
+    "protected": ["Seven of ten", "page title", "visual system"]
+  },
+  {
+    "id": "executive-update",
+    "audience": "Executive team",
+    "prompt": "Make this update decision-ready and keep the risk honest.",
+    "target": 70,
+    "before": "Notwithstanding the broadly positive trajectory of the migration programme, current vendor-side dependency constraints introduce a nontrivial probability that the previously communicated completion milestone will be subject to temporal displacement unless executive sponsorship can expeditiously resolve the outstanding commercial escalation.",
+    "after": "The migration is on track, but the vendor may miss the finish date. One contract issue is blocking its team. The executive sponsor must resolve it by Friday, or we expect a two-week delay.",
+    "protected": ["may", "Friday", "two-week delay"]
+  },
+  {
+    "id": "technical-procedure",
+    "audience": "Software engineer",
+    "prompt": "Simplify these setup steps without changing commands or API names. Target 60.",
+    "target": 60,
+    "before": "Prior to the commencement of request transmission, developers are required to instantiate and persist an OPENAI_API_KEY environment variable, subsequent to which execution of the `npm run dev` command will initialise the development server and facilitate verification through the Responses API health endpoint.",
+    "after": "Set the OPENAI_API_KEY environment variable before you send a request. Then run `npm run dev` to start the local server. Check the Responses API health endpoint to confirm that the service works.",
+    "protected": ["OPENAI_API_KEY", "`npm run dev`", "Responses API"]
+  },
+  {
+    "id": "legal-notice",
+    "audience": "Customer reading contract terms",
+    "prompt": "Make this clause easier to read. Preserve duties and exceptions. Target 60.",
+    "target": 60,
+    "before": "Subject to the exclusions enumerated in Section 8, the Supplier shall, upon receipt of written notification from the Customer within thirty (30) calendar days following discovery, undertake commercially reasonable endeavours to remediate any material nonconformity, provided that the Customer has complied with all applicable payment obligations.",
+    "after": "The Supplier must fix any material nonconformity if the Customer sends written notice within thirty (30) calendar days after discovery. This duty is subject to the exclusions in Section 8. It applies only if the Customer has met all payment obligations.",
+    "constraint": "Required legal terms keep the score below 60; a lawyer must review any further simplification.",
+    "protected": ["Supplier", "Customer", "thirty (30) calendar days", "Section 8", "payment obligations"]
+  },
+  {
+    "id": "patient-action",
+    "audience": "Patient and carer",
+    "prompt": "Rewrite this patient note in plain English. Keep the dose and urgent warning. Target 80.",
+    "target": 80,
+    "before": "Administration of the prescribed amoxicillin suspension should occur at a dosage of 5 ml three times daily for seven consecutive days; in the event of respiratory difficulty, facial oedema or widespread urticaria, discontinue administration and seek emergency medical assistance without delay.",
+    "after": "Give 5 ml of amoxicillin three times a day for seven days. Stop the medicine and get emergency help now if breathing is hard, the face swells, or a rash spreads across the body.",
+    "constraint": "The medicine name, dose, and red flags are protected; clinical safety takes priority over the score.",
+    "protected": ["5 ml", "three times a day", "seven days", "emergency help"]
+  },
+  {
+    "id": "security-policy",
+    "audience": "All employees",
+    "prompt": "Clarify this security policy without weakening the rule.",
+    "target": 70,
+    "before": "Personnel are prohibited from utilising non-corporate credential repositories for the retention of authentication secrets, and any suspected compromise must be communicated to the Information Security function with immediate effect irrespective of whether unauthorised access has been conclusively established.",
+    "after": "Do not store work passwords or access keys in a personal password tool. Report any suspected leak to Information Security at once. Report it even if you do not yet know whether someone gained access.",
+    "constraint": "The department name and the uncertainty rule are protected.",
+    "protected": ["Information Security", "at once", "suspected"]
+  },
+  {
+    "id": "customer-support",
+    "audience": "Customer with a failed payment",
+    "prompt": "Make this support reply useful and calm.",
+    "target": 70,
+    "before": "We sincerely apologise for the inconvenience you are currently experiencing in relation to the unsuccessful processing of your remittance and would respectfully request that you undertake verification of the billing particulars associated with your account prior to initiating an additional transaction attempt.",
+    "after": "Your payment did not go through. Check the card number, expiry date, and billing address, then try once more. If it still fails, reply to this message and we will help.",
+    "protected": ["billing address", "try once more", "reply"]
+  },
+  {
+    "id": "finance-forecast",
+    "audience": "Investment committee",
+    "prompt": "Clarify this forecast without making it sound certain.",
+    "target": 60,
+    "before": "Assuming the continuation of extant demand-side conditions and absent a material adverse foreign-exchange movement, management anticipates the potential realisation of approximately £4.2 million in recurring revenue during FY27, although this projection remains inherently sensitive to renewal-rate deterioration.",
+    "after": "Management forecasts about £4.2 million in recurring revenue for FY27. The estimate assumes that demand stays stable and exchange rates do not move sharply against us. A lower renewal rate may reduce the result.",
+    "constraint": "Forecast qualifiers and finance terms are protected.",
+    "protected": ["forecasts", "about £4.2 million", "FY27", "assumes", "may"]
+  },
+  {
+    "id": "editorial-essay",
+    "audience": "General reader",
+    "prompt": "Make this argument easy to read without flattening the idea.",
+    "target": 70,
+    "before": "The contemporary tendency to equate productivity with the visible acceleration of task completion obscures the counterintuitive possibility that unstructured intervals, apparently devoid of instrumental purpose, constitute the cognitive substrate from which consequential judgments emerge.",
+    "after": "We often treat speed as proof that we are doing good work. That can hide a simple truth: some of our best choices form while we seem to do nothing. Idle time is not always waste. It can be where judgment starts.",
+    "protected": ["speed", "choices", "Idle time", "judgment"]
+  },
+  {
+    "id": "ux-error",
+    "audience": "User saving a form",
+    "prompt": "Rewrite this error message. Keep it short.",
+    "target": 80,
+    "before": "Submission unsuccessful due to invalid field configuration.",
+    "after": "We could not save this form. Check the marked fields and try again.",
+    "protected": ["save", "fields", "try again"]
+  },
+  {
+    "id": "privacy-consent",
+    "audience": "App user",
+    "prompt": "Make this consent request clear. Keep the choice optional.",
+    "target": 70,
+    "before": "By affirmatively selecting the option presented below, you provide revocable authorisation for the processing of approximate geolocation information for the purpose of generating locally relevant recommendations; refusal will not impair access to core service functionality.",
+    "after": "You can let us use your rough location to suggest nearby places. This choice is optional, and you can change it later. The app's main features still work if you say no.",
+    "protected": ["rough location", "optional", "change it later", "still work"]
+  },
+  {
+    "id": "long-form-product-memo",
+    "audience": "Product review group",
+    "prompt": "Rewrite this full product memo for a funding decision. Use the default minimum score of 70.",
+    "target": 70,
+    "before": "Following an extensive evaluation of activation-stage behavioural telemetry and support-interaction categorisation, the product organisation has identified a persistent informational deficit during report generation that is plausibly associated with premature session abandonment and elevated service-contact propensity. Customers initiating a trial may experience a latency period of up to three days before report availability, during which the interface provides insufficiently granular status communication. In May, 28 percent of newly registered users submitted materially similar progress-related enquiries. We therefore recommend implementation of an intermediate progress surface capable of communicating completion state, outstanding processing activity and anticipated delivery timing. Delivery is estimated to require one product designer and two software engineers for three weeks. The proposed intervention does not modify current customer-data storage or processing practices. Validation will use a 200-user controlled test assessing activation, support-contact frequency and time-to-report outcomes. Executive allocation approval is required by 20 September to preserve an October test commencement.",
+    "after": "Customers who start a trial now wait up to three days for their first report. Most do not know that the report is still being built, so they leave the page and ask support for help. In May, 28 percent of new users sent the same question. We propose a progress page that shows what is ready, what is still running, and when the full report will arrive. The work needs one designer and two engineers for three weeks. It does not change how we store or process customer data. We will test it with 200 new users and compare trial activation, support contacts, and time to first report. Leaders must approve the team by 20 September if we want to start the test in October.",
+    "protected": ["up to three days", "28 percent", "one designer", "two engineers", "three weeks", "200 new users", "20 September", "October"]
+  }
+]
