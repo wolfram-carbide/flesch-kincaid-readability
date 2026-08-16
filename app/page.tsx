@@ -134,8 +134,7 @@ export default function Home() {
         <div className="hero-shade" aria-hidden="true" />
         <div className="cinema-copy">
           <p className="eyebrow">A readability skill for Claude</p>
-          <h1>Enable Claude to talk to you like a golden retriever<sup>*</sup></h1>
-          <p className="almost">*almost</p>
+          <h1>Enable Claude to talk to you like a golden retriever</h1>
           <p className="lede">
             Drop in a draft. The skill finds the point, clears the fog, and checks the facts. The default target is 70 (higher is better).
           </p>

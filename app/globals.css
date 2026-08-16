@@ -38,8 +38,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-
 .cinema-copy { width: min(780px, 49vw); margin: 0 4vw 3vw 0; padding: 5rem 0 8rem; }
 .cinema-copy .eyebrow { color: #a9bcff; }
 .cinema-copy h1 { margin: 0; font-size: clamp(3.5rem, 6.3vw, 7.2rem); line-height: .9; letter-spacing: -.07em; font-weight: 860; text-wrap: balance; }
-.cinema-copy sup { color: #ff5a4f; font-size: .4em; vertical-align: top; }
-.almost { margin: .8rem 0 0; color: #d9ddd9; font: 700 .68rem var(--font-mono), monospace; text-transform: uppercase; letter-spacing: .08em; }
 .lede { max-width: 660px; margin: 2rem 0 0; color: #f0f1ee; font-size: clamp(1.05rem, 1.5vw, 1.35rem); line-height: 1.52; letter-spacing: -.015em; }
 .hero-actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 2.25rem; }
 .button { min-height: 50px; padding: 0 1.15rem; border: 1px solid var(--ink); display: inline-flex; align-items: center; justify-content: center; font: 700 .72rem var(--font-mono), monospace; text-transform: uppercase; letter-spacing: .06em; transition: transform .18s ease, background .18s ease; }

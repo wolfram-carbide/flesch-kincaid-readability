@@ -19,6 +19,7 @@ test("server-renders the readability evidence artifact", async () => {
   const html = await response.text();
   assert.match(html, /Readability Lab/i);
   assert.match(html, /Enable Claude to talk to you like a golden retriever/);
+  assert.doesNotMatch(html, /\*almost|<sup>/i);
   assert.match(html, /Writing samples: Before and After/);
   assert.match(html, /Customise your score\. 70 is the default \(higher is better\)/);
   assert.match(html, /Four checks\. Zero homework/);
