@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCORER = ROOT / ".agents/skills/flesch-kincaid-readability/scripts/readability.py"
+SCORER = ROOT / ".agents/skills/f-k-readability/scripts/readability.py"
 CASES = ROOT / "tests/backtest_cases.json"
 OUTPUT = ROOT / "app/backtest-results.json"
 

@@ -1,9 +1,9 @@
 ---
-name: flesch-kincaid-readability
+name: f-k-readability
 description: Rewrite English prose from an LLM or human author into clear, decision-ready text while measuring Flesch Reading Ease and Flesch–Kincaid Grade Level. Use for simplifying, clarifying, editing, or auditing emails, briefs, product requirements, UX copy, executive updates, technical documentation, policies, contracts, consent text, patient information, reports, and other prose. Default to a Flesch Reading Ease target of 70, let the user override it, and preserve technical, legal, clinical, and factual meaning even when a perfect score is unsafe.
 ---
 
-# Flesch–Kincaid Readability
+# F-K Readability
 
 Turn dense prose into text a busy reader can understand and act on. Treat the score as a constraint, not the goal. Preserve meaning first.
 

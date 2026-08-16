@@ -17,13 +17,14 @@ test("server-renders the readability evidence artifact", async () => {
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   const html = await response.text();
-  assert.match(html, /Readability Lab/i);
-  assert.match(html, /Enable Claude to talk to you like a golden retriever/);
+  assert.match(html, /f-k-readability/i);
+  assert.match(html, /Claude, speak as you might to a young child or a golden retriever/);
   assert.doesNotMatch(html, /\*almost|<sup>/i);
   assert.match(html, /Writing samples: Before and After/);
   assert.match(html, /Customise your score\. 70 is the default \(higher is better\)/);
   assert.match(html, /Four checks\. Zero homework/);
   assert.match(html, /Flesch Reading Ease/);
-  assert.match(html, /github\.com\/wolfram-carbide\/flesch-kincaid-readability/);
+  assert.match(html, /github\.com\/wolfram-carbide\/f-k-readability/);
+  assert.doesNotMatch(html, /\$flesch-kincaid-readability|Readability Lab/i);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Starter Project/i);
 });

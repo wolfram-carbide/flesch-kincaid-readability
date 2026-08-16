@@ -20,7 +20,7 @@ button { font: inherit; }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 
 .site-header { min-height: 72px; padding: 0 4vw; border-bottom: 1px solid var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 2rem; position: sticky; top: 0; z-index: 20; background: rgba(243, 239, 229, .96); backdrop-filter: blur(12px); }
-.wordmark { font-weight: 850; letter-spacing: -.045em; text-transform: uppercase; }
+.wordmark { font-weight: 850; letter-spacing: -.045em; }
 .header-right, .site-header nav { display: flex; align-items: center; }
 .header-right { gap: 1rem; }
 .site-header nav { gap: 1.5rem; font: 700 .7rem var(--font-mono), monospace; text-transform: uppercase; letter-spacing: .07em; }
@@ -39,6 +39,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-
 .cinema-copy .eyebrow { color: #a9bcff; }
 .cinema-copy h1 { margin: 0; font-size: clamp(3.5rem, 6.3vw, 7.2rem); line-height: .9; letter-spacing: -.07em; font-weight: 860; text-wrap: balance; }
 .lede { max-width: 660px; margin: 2rem 0 0; color: #f0f1ee; font-size: clamp(1.05rem, 1.5vw, 1.35rem); line-height: 1.52; letter-spacing: -.015em; }
+.fk-note { max-width: 660px; margin: 1rem 0 0; color: #a9bcff; font: 650 .68rem/1.5 var(--font-mono), monospace; letter-spacing: .025em; }
 .hero-actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 2.25rem; }
 .button { min-height: 50px; padding: 0 1.15rem; border: 1px solid var(--ink); display: inline-flex; align-items: center; justify-content: center; font: 700 .72rem var(--font-mono), monospace; text-transform: uppercase; letter-spacing: .06em; transition: transform .18s ease, background .18s ease; }
 .button:hover { transform: translateY(-2px); }
@@ -140,7 +141,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-
 
 @media (max-width: 850px) {
   .site-header nav, .header-divider { display: none; }
-  .cinema-hero { min-height: 760px; align-items: flex-end; }
+  .cinema-hero { min-height: 860px; align-items: flex-end; }
   .hero-image { object-position: 42% center; }
   .hero-shade { background: linear-gradient(0deg, rgba(7, 12, 14, .95) 0%, rgba(7, 12, 14, .68) 54%, rgba(7, 12, 14, .08) 100%); }
   .cinema-copy { width: auto; margin: 0; padding: 5rem 4vw 8.5rem; }
@@ -162,9 +163,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-
 @media (max-width: 560px) {
   .site-header { padding: 0 1rem; }
   .creator-link { display: none; }
-  .cinema-hero { min-height: 700px; }
-  .cinema-copy { padding: 4rem 1rem 9rem; }
-  .cinema-copy h1 { font-size: 3.35rem; }
+  .cinema-hero { min-height: 880px; }
+  .cinema-copy { padding: 3rem 1rem 8.5rem; }
+  .cinema-copy h1 { font-size: 3rem; }
   .lede { font-size: 1rem; }
   .stats { grid-template-columns: 1fr; }
   .stats div { border-right: 0; border-bottom: 1px solid var(--ink); }

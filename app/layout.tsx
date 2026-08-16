@@ -14,15 +14,15 @@ export async function generateMetadata(): Promise<Metadata> {
   const socialImage = new URL("/og.png", base).toString();
   return {
     metadataBase: base,
-    title: "Readability Lab | Claude, but easier to read",
-    description: "Give Claude a readability skill with a default Flesch Reading Ease target of 70 (higher is better). Inspect 13 before-and-after tests.",
+    title: "f-k-readability | Claude, but easier to read",
+    description: "Meet f-k-readability, a Flesch–Kincaid editing skill for clearer Claude output. The default Reading Ease target is 70 (higher is better).",
     icons: { icon: "/icon.png", shortcut: "/icon.png" },
     openGraph: {
-      title: "Readability Lab",
+      title: "f-k-readability",
       description: "13 tests. One default: Flesch Reading Ease 70 (higher is better).",
-      images: [{ url: socialImage, width: 1200, height: 630, alt: "Readability Lab: 13 tests, default 70 (higher is better)" }],
+      images: [{ url: socialImage, width: 1731, height: 909, alt: "f-k-readability: Claude, but easier to read" }],
     },
-    twitter: { card: "summary_large_image", title: "Readability Lab", description: "13 tests. One default: Flesch Reading Ease 70 (higher is better).", images: [socialImage] },
+    twitter: { card: "summary_large_image", title: "f-k-readability", description: "A Flesch–Kincaid editing skill for clearer Claude output.", images: [socialImage] },
   };
 }
 

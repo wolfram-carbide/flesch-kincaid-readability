@@ -1,5 +1,5 @@
 {
-  "name": "flesch-kincaid-readability",
+  "name": "f-k-readability",
   "version": "0.1.0",
   "private": true,
   "engines": {

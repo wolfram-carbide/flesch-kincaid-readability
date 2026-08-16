@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCORER_PATH = ROOT / ".agents/skills/flesch-kincaid-readability/scripts/readability.py"
+SCORER_PATH = ROOT / ".agents/skills/f-k-readability/scripts/readability.py"
 CASES_PATH = ROOT / "tests/backtest_cases.json"
 
 spec = importlib.util.spec_from_file_location("readability", SCORER_PATH)

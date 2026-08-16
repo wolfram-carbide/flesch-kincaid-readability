@@ -7,8 +7,8 @@ import results from "./backtest-results.json";
 
 type Case = (typeof results.cases)[number];
 
-const repoUrl = "https://github.com/wolfram-carbide/flesch-kincaid-readability";
-const downloadUrl = "/flesch-kincaid-readability-skill.zip";
+const repoUrl = "https://github.com/wolfram-carbide/f-k-readability";
+const downloadUrl = "/f-k-readability-skill.zip";
 
 const labels: Record<string, string> = {
   "pm-decision-brief": "Product",
@@ -105,7 +105,7 @@ export default function Home() {
   return (
     <main>
       <header className="site-header">
-        <a className="wordmark" href="#top">Readability Lab</a>
+        <a className="wordmark" href="#top">f-k-readability</a>
         <div className="header-right">
           <nav aria-label="Main navigation">
             <a href="#results">Writing samples</a>
@@ -116,7 +116,7 @@ export default function Home() {
           <a className="creator-link" href="https://github.com/wolfram-carbide" rel="noreferrer" target="_blank">
             Created by abhirathsharma
           </a>
-          <a className="github-link" href={repoUrl} rel="noreferrer" target="_blank" aria-label="View Readability Lab on GitHub" title="View on GitHub">
+          <a className="github-link" href={repoUrl} rel="noreferrer" target="_blank" aria-label="View f-k-readability on GitHub" title="View on GitHub">
             <FaGithub aria-hidden="true" size={18} />
           </a>
         </div>
@@ -133,11 +133,12 @@ export default function Home() {
         />
         <div className="hero-shade" aria-hidden="true" />
         <div className="cinema-copy">
-          <p className="eyebrow">A readability skill for Claude</p>
-          <h1>Enable Claude to talk to you like a golden retriever</h1>
+          <p className="eyebrow">A Flesch–Kincaid skill for Claude</p>
+          <h1>Claude, speak as you might to a young child or a golden retriever</h1>
           <p className="lede">
-            Drop in a draft. The skill finds the point, clears the fog, and checks the facts. The default target is 70 (higher is better).
+            Tired of Claude&apos;s verbose output? Meet f-k-readability. Drop in a draft. The skill finds the point, clears the fog, and checks the facts. The default target is 70 (higher is better).
           </p>
+          <p className="fk-note">F-K stands for Flesch–Kincaid. The name is harder to read than the output.</p>
           <div className="hero-actions">
             <a className="button hero-primary" href={downloadUrl} download>Download the skill</a>
             <a className="button hero-secondary" href="#results">See the evidence</a>
@@ -192,7 +193,7 @@ export default function Home() {
 
       <section className="target-section" aria-labelledby="target-title">
         <div className="target-copy">
-          <p className="eyebrow">Your call</p>
+          <p className="eyebrow">F-K means Flesch–Kincaid</p>
           <h2 id="target-title">Customise your score. 70 is the default (higher is better).</h2>
           <p>A higher Flesch Reading Ease score is easier to read. Keep 70 for everyday work, go higher for public instructions, or lower for specialist text. The skill stops before simpler wording would damage the meaning.</p>
         </div>
@@ -213,7 +214,7 @@ export default function Home() {
           </div>
           <div className="prompt-box">
             <span>Prompt, ready to paste</span>
-            <code>Use $flesch-kincaid-readability. Aim for a Flesch Reading Ease score of {target} or higher.</code>
+            <code>Use $f-k-readability. Aim for a Flesch Reading Ease score of {target} or higher.</code>
           </div>
         </div>
       </section>
